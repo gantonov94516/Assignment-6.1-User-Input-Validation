@@ -1,0 +1,190 @@
+<!-- Created by Gleb Antonov (Firey) -->
+<!-- This tells the browser we are using HTML5 -->
+<!DOCTYPE html>
+
+<!-- This is the opening HTML tag -->
+<html lang="en">
+
+<!-- This is the head section where settings and styles live -->
+<head>
+
+    <!-- Sets the character encoding so special characters display correctly -->
+    <meta charset="UTF-8">
+
+    <!-- This is what shows in the browser tab -->
+    <title>FCA Access Terminal</title>
+
+    <!-- All the CSS styling lives here to make it look nice -->
+    <style>
+
+        /* Makes the background black and text gold, centers everything */
+        body {
+            background-color: #000000;
+            color: #FF9900;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        /* The main box that holds the whole login form */
+        #loginContainer {
+            border: 10px solid #993300;
+            border-radius: 25px 0 25px 0;
+            padding: 40px;
+            background-color: #1a1a1a;
+            width: 500px;
+            box-shadow: 0 0 20px #FF9900;
+        }
+
+        /* Makes the big title text gold and adds a line underneath */
+        h1 {
+            color: #FFD700;
+            text-transform: uppercase;
+            border-bottom: 2px solid #FF9900;
+            padding-bottom: 10px;
+        }
+
+        /* Styles each text input box */
+        input[type="text"] {
+            background-color: #333;
+            border: 2px solid #FF9900;
+            color: #ffffff;
+            padding: 10px;
+            margin: 10px 0;
+            width: 80%;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        /* Styles the submit button */
+        button {
+            background-color: #993300;
+            color: #FFD700;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 15px 30px;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        /* Changes button color on mouse hover */
+        button:hover {
+            background-color: #CC4400;
+            box-shadow: 0 0 10px #FFD700;
+        }
+
+        /* This is where warning messages appear (red for danger) */
+        #warningMsg {
+            color: #FF0000;
+            font-weight: bold;
+            margin-top: 15px;
+            min-height: 20px;
+        }
+
+        /* The secret message box - hidden until inputs are valid */
+        #secretMessage {
+            display: none;
+            margin-top: 30px;
+            border-top: 2px dashed #FF9900;
+            padding-top: 20px;
+            animation: fadeIn 1s;
+        }
+
+        /* Fade-in animation for the secret message appearing */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        /* Big pretzel logo at the top (Creative Element!) */
+        .ferengi-logo {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+    </style>
+
+<!-- End of the head section -->
+</head>
+
+<!-- This is the body where all the visible stuff lives -->
+<body>
+
+    <!-- This is the main container box for the login form -->
+    <div id="loginContainer">
+
+        <!-- A big pretzel emoji as the "Ferengi" logo for fun -->
+        <div class="ferengi-logo">🥨</div>
+
+        <!-- Main title heading -->
+        <h1>FCA Database Access</h1>
+
+        <!-- Subtitle description -->
+        <p>Restricted to Grand Nagus Level Clearance</p>
+
+        <!-- THE FORM: all inputs are inside ONE form with ONE submit button -->
+        <!-- onsubmit runs our JS function and return false stops page reload -->
+        <form onsubmit="validateForm(); return false;">
+
+            <!-- Label for the first name box -->
+            <label for="fName">First Name:</label><br>
+
+            <!-- Input box for the user's first name -->
+            <input type="text" id="fName" placeholder="Enter First Name"><br>
+
+            <!-- Label for the last name box -->
+            <label for="lName">Last Name:</label><br>
+
+            <!-- Input box for the user's last name -->
+            <input type="text" id="lName" placeholder="Enter Last Name"><br>
+
+            <!-- Label for the zip code box -->
+            <label for="zipCode">Access Code (Zip):</label><br>
+
+            <!-- Input box for zip code - type="text" preserves leading zeros like 01234 -->
+            <input type="text" id="zipCode" placeholder="5-Digit Code"><br>
+
+            <!-- The one submit button for the whole form -->
+            <button type="submit">Verify &amp; Access</button>
+
+        <!-- End of form -->
+        </form>
+
+        <!-- This shows warning messages when inputs are wrong -->
+        <div id="warningMsg"></div>
+
+        <!-- This is the secret message area - hidden until the user passes validation -->
+        <div id="secretMessage">
+
+            <!-- Access granted heading -->
+            <h2>ACCESS GRANTED</h2>
+
+            <!-- The secret message  -->
+            <p style="font-size: 1.2em; font-style: italic; color: #00FF00;">
+                "Rule of Acquisition #1: Once you have their money, you never give it back."
+            </p>
+
+            <!-- Personalised welcome using the user's name -->
+            <p>Welcome, <span id="userFullName"></span>.</p>
+
+        <!-- End of secret message div -->
+        </div>
+
+    <!-- End of login container div -->
+    </div>
+
+    <!-- Links the external JavaScript file so it can run on this page -->
+    <script src="strings.js"></script>
+
+<!-- End of body -->
+</body>
+
+<!-- End of HTML document -->
+</html>
